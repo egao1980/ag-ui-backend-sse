@@ -75,12 +75,24 @@
 (defmethod ag-ui-protocol:serve-ag-ui ((backend sse-ag-ui-backend)
                                        &key (path nil)
                                          (host "127.0.0.1")
-                                         (port 8080))
+                                         (port 8080)
+                                         allowed-hosts
+                                         allowed-origins
+                                         (max-body-bytes nil max-body-bytes-p))
+  "Serve BACKEND's agent on HOST:PORT. ALLOWED-HOSTS, ALLOWED-ORIGINS and
+   MAX-BODY-BYTES go to AG-UI-PROTOCOL:MAKE-AG-UI-APP with its defaults:
+   loopback Host / Origin only, body cap from
+   HTTP-SERVER-PROTOCOL:*MAX-REQUEST-BODY-BYTES* (NIL = no limit)."
   (%ensure-http-server)
   (let* ((agent (or (backend-agent backend)
                     (ag-ui-protocol:make-ag-ui-agent)))
          (app-path (or path (backend-path backend) "/"))
-         (app (ag-ui-protocol:make-ag-ui-app agent :path app-path)))
+         (app (apply #'ag-ui-protocol:make-ag-ui-app agent
+                     :path app-path
+                     :allowed-hosts allowed-hosts
+                     :allowed-origins allowed-origins
+                     (when max-body-bytes-p
+                       (list :max-body-bytes max-body-bytes)))))
     (http-server-protocol:serve app :host host :port port)))
 
 (use-sse-ag-ui-backend)

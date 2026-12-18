@@ -1,9 +1,9 @@
 (defsystem "ag-ui-backend-sse"
-  :version "0.2.1"
+  :version "0.3.0"
   :description "SSE transport backend for ag-ui-protocol (POST RunAgentInput → events)"
   :author "Nikolai Matiushev"
   :license "MIT"
-  :depends-on ((:version "ag-ui-protocol" "0.3.0")
+  :depends-on ((:version "ag-ui-protocol" "0.6.0")
                "sse-protocol"
                "sse-backend-clack"
                "http-protocol"
