@@ -96,9 +96,10 @@
  (:system "http-protocol" :version "0.8.0" :index-digest
   "sha256:e68fefbe7624e5ff251c1fdb5ec1d05fde493f39b434066db576abc0e36c9a49"
   :registry "https://ghcr.io")
- (:system "http-server-protocol" :version "0.9.0" :index-digest
-  "sha256:9ed71bf184cadbe7b37833ed4ec9a02636ee3889f2f250632250de12b09e27c8"
-  :registry "https://ghcr.io")
+ (:system "http-server-protocol" :version "0.11.0" :index-digest
+  "sha256:08bcbf5914b0c136349b02916770333d8573cd70c704748615567d5055f0c91f"
+  :registry "https://ghcr.io" :source-digest
+  "sha256:44231782db6fb14c1cc3d8f21173a8c2ef991cbd66f230351dc456253a6188b5")
  (:system "io-protocol" :version "0.3.0" :index-digest
   "sha256:f0048da13827bd5bf20ba5b30bcd257936eaf1807ce9e5fecea012a84835790f"
   :registry "https://ghcr.io")
@@ -211,4 +212,4 @@
 ;;; the project files this lock was resolved from
 (:inputs
  (("ag-ui-backend-sse.asd"
-   "sha256:45e68fda6ed2d47b1876317dc209cfe085458b4c4a4613bf4844c15268c69741")))
+   "sha256:c4c546682bf5a635f15d9446fae2853f1c7e1db9073e85755e855d9d1f9bd30d")))

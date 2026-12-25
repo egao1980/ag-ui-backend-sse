@@ -17,7 +17,8 @@
   :in-order-to ((test-op (test-op "ag-ui-backend-sse/tests"))))
 
 (defsystem "ag-ui-backend-sse/tests"
-  :depends-on ("ag-ui-backend-sse" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
+  :depends-on ("ag-ui-backend-sse" (:version "http-server-protocol" "0.11.0")
+               (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
