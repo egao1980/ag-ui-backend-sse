@@ -69,7 +69,7 @@
 (defmethod http-server-protocol:start
     ((server capture-server) &key background)
   (declare (ignore background))
-  (http-server-protocol:mark-running server t)
+  (setf (http-server-protocol:running-p server) t)
   server)
 
 (defun %served-app (&rest keys)
